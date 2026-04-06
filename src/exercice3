@@ -1,0 +1,46 @@
+Exercice 3
+
+– Inspection de la qualité du code avec SonarLint (version narrée)
+
+Ceci est le récit d’un développeur qui découvre les secrets cachés d’un code qui semble fonctionner, mais qui sent mauvais.
+
+Il était une fois un code nommé TennisGame1. Il passait tous les tests. Tout était au vert. Mais quelque chose clochait.
+Le développeur, méfiant, décida d’appeler un allié : SonarLint.
+
+1. L’installation du gardien
+Dans son IDE Eclipse, il ouvrit l’Eclipse Marketplace et chercha « SonarLint ». En un clic, le plug-in fut installé. Puis, il redémarra l’IDE. Un nouveau pouvoir venait de lui être confié.
+
+2. Le premier regard
+Il cliqua droit sur le projet katatennis, puis → SonarLint → Analyze.
+Une nouvelle vue s’ouvrit : le SonarLint Report.
+Des issues (des défauts) apparurent, colorées en rouge (majeures) et en vert (mineures).
+
+3. La première anomalie
+Il double-cliqua sur une ligne rouge :
+« Rename this field "m_score1" to match the regular expression '^[a-z][a-zA-Z0-9]*$' »
+L’IDE le transporta directement à la ligne du code :
+private int m_score1 = 0;
+Le nom m_score1 utilisait un underscore, alors que la convention Java dit : camelCase pour les variables.
+Le développeur comprit : ce n’est pas une erreur de logique, mais une odeur de code – un code smell.
+
+4. La correction en un geste
+Il sélectionna m_score1, fit clic droit → Refactor → Rename (ou Alt+Shift+R), et le remplaça par mScore1.
+Il nota au passage que les vagues bleues sous le nom disparurent dans la vue SonarLint On the Fly (qu’il ouvrit depuis Window → Show view → Other).
+Mais la vue Report, elle, ne se mettait pas à jour automatiquement. Il fallait relancer l’analyse. Moralité : mieux vaut garder la vue On the Fly ouverte.
+
+5. Le doute persistant
+Le développeur se demanda : « Est-ce que mScore1 est vraiment un bon nom ? »
+SonarLint applique des règles automatiques, mais il ne comprend pas l’intention. Un humain doit encore relire.
+mScore1 reste obscur. Pourquoi ne pas l’appeler scorePlayer1 ou player1Points ?
+Ce sera pour le refactoring (exercice 4).
+
+6. Les autres issues
+Il parcourut la liste :
+- player1Name et player2Name sont déclarés mais jamais utilisés.
+- La méthode getScore() a une complexité cyclomatique bien trop élevée (trop de if et switch).
+- La comparaison playerName == "player1" utilise == au lieu de .equals() – un piège classique.
+
+7. La décision
+Il décida de ne pas corriger tout de suite. Il voulait d’abord comprendre l’ampleur du problème.
+Mais il savait désormais où se cachaient les défauts. SonarLint lui avait tendu un miroir.
+Le vrai travail commencerait à l’exercice suivant : le refactoring.
